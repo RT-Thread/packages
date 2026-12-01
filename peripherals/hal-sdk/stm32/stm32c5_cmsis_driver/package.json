@@ -21,8 +21,8 @@
     "site": [
         {
             "version": "v2.1.0",
-            "URL": "https://github.com/RT-Thread-packages/stm32c5xx-dfp/archive/a5f65bc64535cfa723e9d25f58d7ce23d0937aed.zip",
-            "filename": "stm32c5_cmsis_driver-v2.1.0-a5f65bc645.zip",
+            "URL": "https://github.com/RT-Thread-packages/stm32c5xx-dfp/archive/refs/tags/v2.1.0.zip",
+            "filename": "stm32c5xx-dfp-v2.1.0.zip",
             "VER_SHA": "NULL"
         }
     ]

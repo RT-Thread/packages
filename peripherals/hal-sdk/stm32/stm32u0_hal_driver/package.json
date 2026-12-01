@@ -21,8 +21,8 @@
     "site": [
         {
             "version": "v1.3.0",
-            "URL": "https://github.com/RT-Thread-packages/stm32u0xx-hal-driver/archive/d64bbe4d56c1d17b3eaf85ee7bf057057cbd8468.zip",
-            "filename": "stm32u0_hal_driver-v1.3.0-d64bbe4d56.zip",
+            "URL": "https://github.com/RT-Thread-packages/stm32u0xx-hal-driver/archive/refs/tags/v1.3.0.zip",
+            "filename": "stm32u0xx-hal-driver-v1.3.0.zip",
             "VER_SHA": "NULL"
         }
     ]

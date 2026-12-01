@@ -14,15 +14,15 @@
         "github": "RT-Thread-packages"
     },
     "license": "Apache-2.0",
-    "repository": "https://github.com/STMicroelectronics/cmsis-device-u3",
+    "repository": "https://github.com/RT-Thread-packages/cmsis-device-u3",
     "icon": "unknown",
-    "homepage": "https://github.com/STMicroelectronics/cmsis-device-u3#readme",
+    "homepage": "https://github.com/RT-Thread-packages/cmsis-device-u3#readme",
     "doc": "unknown",
     "site": [
         {
             "version": "v1.4.0",
-            "URL": "https://github.com/STMicroelectronics/cmsis-device-u3/archive/refs/tags/v1.4.0.zip",
-            "filename": "stm32u3_cmsis_driver-v1.4.0.zip",
+            "URL": "https://github.com/RT-Thread-packages/cmsis-device-u3/archive/refs/tags/v1.4.0.zip",
+            "filename": "cmsis-device-u3-v1.4.0.zip",
             "VER_SHA": "NULL"
         }
     ]
