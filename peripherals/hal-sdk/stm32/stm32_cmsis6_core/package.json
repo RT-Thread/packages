@@ -1,0 +1,29 @@
+{
+    "name": "stm32_cmsis6_core",
+    "description": "STM32Cube CMSIS Core 6",
+    "description_zh": "STM32Cube CMSIS Core 6 内核支持",
+    "enable": "PKG_USING_STM32_CMSIS6_CORE",
+    "keywords": [
+        "stm32_cmsis6_core",
+        "STM32"
+    ],
+    "category": "peripherals",
+    "author": {
+        "name": "RT-Thread-packages",
+        "email": "package_team@rt-thread.com",
+        "github": "RT-Thread-packages"
+    },
+    "license": "Apache-2.0",
+    "repository": "https://github.com/RT-Thread-packages/stm32-cmsis-core",
+    "icon": "unknown",
+    "homepage": "https://github.com/RT-Thread-packages/stm32-cmsis-core#readme",
+    "doc": "unknown",
+    "site": [
+        {
+            "version": "v6.3.0",
+            "URL": "https://github.com/RT-Thread-packages/stm32-cmsis-core/archive/refs/tags/v6.3.0.zip",
+            "filename": "stm32-cmsis-core-v6.3.0.zip",
+            "VER_SHA": "NULL"
+        }
+    ]
+}

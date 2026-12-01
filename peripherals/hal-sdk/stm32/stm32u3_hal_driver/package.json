@@ -1,0 +1,29 @@
+{
+    "name": "stm32u3_hal_driver",
+    "description": "STM32U3 HAL driver",
+    "description_zh": "STM32U3 HAL 驱动",
+    "enable": "PKG_USING_STM32U3_HAL_DRIVER",
+    "keywords": [
+        "stm32u3_hal_driver",
+        "STM32"
+    ],
+    "category": "peripherals",
+    "author": {
+        "name": "RT-Thread-packages",
+        "email": "package_team@rt-thread.com",
+        "github": "RT-Thread-packages"
+    },
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/RT-Thread-packages/stm32u3xx-hal-driver",
+    "icon": "unknown",
+    "homepage": "https://github.com/RT-Thread-packages/stm32u3xx-hal-driver#readme",
+    "doc": "unknown",
+    "site": [
+        {
+            "version": "v1.4.0",
+            "URL": "https://github.com/RT-Thread-packages/stm32u3xx-hal-driver/archive/refs/tags/v1.4.0.zip",
+            "filename": "stm32u3xx-hal-driver-v1.4.0.zip",
+            "VER_SHA": "NULL"
+        }
+    ]
+}

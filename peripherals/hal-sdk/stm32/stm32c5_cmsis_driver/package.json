@@ -1,0 +1,29 @@
+{
+    "name": "stm32c5_cmsis_driver",
+    "description": "STM32C5 CMSIS device support",
+    "description_zh": "STM32C5 CMSIS 设备支持",
+    "enable": "PKG_USING_STM32C5_CMSIS_DRIVER",
+    "keywords": [
+        "stm32c5_cmsis_driver",
+        "STM32"
+    ],
+    "category": "peripherals",
+    "author": {
+        "name": "RT-Thread-packages",
+        "email": "package_team@rt-thread.com",
+        "github": "RT-Thread-packages"
+    },
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/RT-Thread-packages/stm32c5xx-dfp",
+    "icon": "unknown",
+    "homepage": "https://github.com/RT-Thread-packages/stm32c5xx-dfp#readme",
+    "doc": "unknown",
+    "site": [
+        {
+            "version": "v2.1.0",
+            "URL": "https://github.com/RT-Thread-packages/stm32c5xx-dfp/archive/refs/tags/v2.1.0.zip",
+            "filename": "stm32c5xx-dfp-v2.1.0.zip",
+            "VER_SHA": "NULL"
+        }
+    ]
+}

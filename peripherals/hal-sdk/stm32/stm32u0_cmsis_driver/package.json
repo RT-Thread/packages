@@ -1,0 +1,29 @@
+{
+    "name": "stm32u0_cmsis_driver",
+    "description": "STM32U0 CMSIS device support",
+    "description_zh": "STM32U0 CMSIS 设备支持",
+    "enable": "PKG_USING_STM32U0_CMSIS_DRIVER",
+    "keywords": [
+        "stm32u0_cmsis_driver",
+        "STM32"
+    ],
+    "category": "peripherals",
+    "author": {
+        "name": "RT-Thread-packages",
+        "email": "package_team@rt-thread.com",
+        "github": "RT-Thread-packages"
+    },
+    "license": "Apache-2.0",
+    "repository": "https://github.com/RT-Thread-packages/cmsis-device-u0",
+    "icon": "unknown",
+    "homepage": "https://github.com/RT-Thread-packages/cmsis-device-u0#readme",
+    "doc": "unknown",
+    "site": [
+        {
+            "version": "v1.3.0",
+            "URL": "https://github.com/RT-Thread-packages/cmsis-device-u0/archive/refs/tags/v1.3.0.zip",
+            "filename": "cmsis-device-u0-v1.3.0.zip",
+            "VER_SHA": "NULL"
+        }
+    ]
+}
