@@ -1,5 +1,10 @@
 menu "STM32 HAL & SDK Drivers"
 
+# STM32C5
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32c5_hal_driver/Kconfig"
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32c5_cmsis_driver/Kconfig"
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32_cmsis6_core/Kconfig"
+
 # STM32F0
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32f0_hal_driver/Kconfig"
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32f0_cmsis_driver/Kconfig"
@@ -55,6 +60,14 @@ source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32l4_cmsis_driver/Kconfi
 #STM32L5
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32l5_hal_driver/Kconfig"
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32l5_cmsis_driver/Kconfig"
+
+# STM32U0
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32u0_hal_driver/Kconfig"
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32u0_cmsis_driver/Kconfig"
+
+# STM32U3
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32u3_hal_driver/Kconfig"
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32u3_cmsis_driver/Kconfig"
 
 #STM32U5
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32u5_hal_driver/Kconfig"
