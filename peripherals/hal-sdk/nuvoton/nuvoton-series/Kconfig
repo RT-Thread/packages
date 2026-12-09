@@ -20,17 +20,12 @@ if PKG_USING_NUVOTON_SERIES_DRIVER
 
     choice PKG_NUVOTON_SERIES_DRIVER_VERSION
         prompt "Version"
-        default PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
         help
             Select the package version
 
         config PKG_USING_NUVOTON_SERIES_DRIVER_V090
             bool "v0.9.0"
             depends on PKG_NUVOTON_SERIES_DRIVER_LEGACY_API
-
-        config PKG_USING_NUVOTON_SERIES_DRIVER_V100
-            bool "v1.0.0"
-            depends on !PKG_NUVOTON_SERIES_DRIVER_LEGACY_API
 
         config PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
             bool "latest"
@@ -40,7 +35,6 @@ if PKG_USING_NUVOTON_SERIES_DRIVER
     config PKG_NUVOTON_SERIES_DRIVER_VER
         string
         default "v0.9.0" if PKG_USING_NUVOTON_SERIES_DRIVER_V090
-        default "v1.0.0" if PKG_USING_NUVOTON_SERIES_DRIVER_V100
         default "latest" if PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
 
 endif
