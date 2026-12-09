@@ -11,17 +11,21 @@ if PKG_USING_NUVOTON_SERIES_DRIVER
         string
         default "/packages/peripherals/hal-sdk/nuvoton/nuvoton-series"
 
-    choice
+    choice PKG_NUVOTON_SERIES_DRIVER_VERSION
         prompt "Version"
         help
             Select the package version
 
         config PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
             bool "latest"
+
+        config PKG_USING_NUVOTON_SERIES_DRIVER_20260506
+            bool "20260506 (legacy BSPs with M031 and UsbHostLib)"
     endchoice
 
     config PKG_NUVOTON_SERIES_DRIVER_VER
        string
+       default "20260506"  if PKG_USING_NUVOTON_SERIES_DRIVER_20260506
        default "latest"    if PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
 
 endif
