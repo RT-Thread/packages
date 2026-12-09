@@ -19,9 +19,14 @@
   "doc": "unknown",
   "site": [
     {
-      "version": "20260506",
-      "URL": "https://github.com/RT-Thread-packages/nuvoton-series/archive/00934ba245b5d8dadefee79bcc275215af2ca48d.zip",
-      "filename": "nuvoton-series-20260506.zip"
+      "version": "v0.9.0",
+      "URL": "https://github.com/RT-Thread-packages/nuvoton-series/archive/refs/tags/v0.9.0.zip",
+      "filename": "nuvoton-series-v0.9.0.zip"
+    },
+    {
+      "version": "v1.0.0",
+      "URL": "https://github.com/RT-Thread-packages/nuvoton-series/archive/refs/tags/v1.0.0.zip",
+      "filename": "nuvoton-series-v1.0.0.zip"
     },
     {
       "version": "latest",

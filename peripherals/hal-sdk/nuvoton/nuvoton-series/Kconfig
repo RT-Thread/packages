@@ -11,22 +11,37 @@ if PKG_USING_NUVOTON_SERIES_DRIVER
         string
         default "/packages/peripherals/hal-sdk/nuvoton/nuvoton-series"
 
+    config PKG_NUVOTON_SERIES_DRIVER_LEGACY_API
+        bool
+        default y if RT_VER_NUM < 0x50400
+        help
+            BSPs that still use the M031, UsbHostLib or legacy StdDriver
+            interfaces also select this option on newer kernels.
+
     choice PKG_NUVOTON_SERIES_DRIVER_VERSION
         prompt "Version"
+        default PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
         help
             Select the package version
 
+        config PKG_USING_NUVOTON_SERIES_DRIVER_V090
+            bool "v0.9.0"
+            depends on PKG_NUVOTON_SERIES_DRIVER_LEGACY_API
+
+        config PKG_USING_NUVOTON_SERIES_DRIVER_V100
+            bool "v1.0.0"
+            depends on !PKG_NUVOTON_SERIES_DRIVER_LEGACY_API
+
         config PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
             bool "latest"
-
-        config PKG_USING_NUVOTON_SERIES_DRIVER_20260506
-            bool "20260506 (legacy BSPs with M031 and UsbHostLib)"
+            depends on !PKG_NUVOTON_SERIES_DRIVER_LEGACY_API
     endchoice
 
     config PKG_NUVOTON_SERIES_DRIVER_VER
-       string
-       default "20260506"  if PKG_USING_NUVOTON_SERIES_DRIVER_20260506
-       default "latest"    if PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
+        string
+        default "v0.9.0" if PKG_USING_NUVOTON_SERIES_DRIVER_V090
+        default "v1.0.0" if PKG_USING_NUVOTON_SERIES_DRIVER_V100
+        default "latest" if PKG_USING_NUVOTON_SERIES_DRIVER_LATEST_VERSION
 
 endif
 
