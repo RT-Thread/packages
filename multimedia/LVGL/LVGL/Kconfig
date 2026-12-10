@@ -88,6 +88,27 @@ if PKG_USING_LVGL
         config PKG_LVGL_USING_V09010
             bool "v9.1.0"
 
+		config PKG_LVGL_USING_V09020
+            bool "v9.2.0"
+
+		config PKG_LVGL_USING_V09021
+            bool "v9.2.1"
+
+		config PKG_LVGL_USING_V09022
+            bool "v9.2.2"
+
+		config PKG_LVGL_USING_V09030
+            bool "v9.3.0"	
+
+		config PKG_LVGL_USING_V09040
+            bool "v9.4.0"
+
+		config PKG_LVGL_USING_V09050
+            bool "v9.5.0"
+
+		config PKG_LVGL_USING_V09060
+            bool "v9.6.0"			
+
         config PKG_LVGL_USING_LATEST
             bool "latest"
     endchoice
@@ -111,6 +132,13 @@ if PKG_USING_LVGL
         default 0x0804FF    if PKG_LVGL_USING_V8_4_LATEST
         default 0x090000    if PKG_LVGL_USING_V09000
         default 0x090100    if PKG_LVGL_USING_V09010
+		default 0x090200    if PKG_LVGL_USING_V09020
+		default 0x090201    if PKG_LVGL_USING_V09021
+		default 0x090202    if PKG_LVGL_USING_V09022
+		default 0x090300    if PKG_LVGL_USING_V09030
+		default 0x090400    if PKG_LVGL_USING_V09040
+		default 0x090500    if PKG_LVGL_USING_V09050
+		default 0x090600    if PKG_LVGL_USING_V09060
         default 0x999999    if PKG_LVGL_USING_LATEST
 
     config PKG_LVGL_VER
@@ -132,6 +160,13 @@ if PKG_USING_LVGL
        default "v8.4-latest"    if PKG_LVGL_VER_NUM = 0x0804FF
        default "v9.0.0"         if PKG_LVGL_VER_NUM = 0x090000
        default "v9.1.0"         if PKG_LVGL_VER_NUM = 0x090100
+	   default "v9.2.0"         if PKG_LVGL_VER_NUM = 0x090200
+	   default "v9.2.1"         if PKG_LVGL_VER_NUM = 0x090201
+	   default "v9.2.2"         if PKG_LVGL_VER_NUM = 0x090202
+	   default "v9.3.0"         if PKG_LVGL_VER_NUM = 0x090300
+	   default "v9.4.0"         if PKG_LVGL_VER_NUM = 0x090400
+	   default "v9.5.0"         if PKG_LVGL_VER_NUM = 0x090500
+	   default "v9.6.0"         if PKG_LVGL_VER_NUM = 0x090600
        default "latest"         if PKG_LVGL_VER_NUM = 0x999999
 
 endif
