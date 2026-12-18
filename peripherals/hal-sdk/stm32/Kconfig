@@ -1,7 +1,7 @@
 menu "STM32 HAL & SDK Drivers"
 
 # STM32C5
-source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32c5_hal_driver/Kconfig"
+source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32c5_ll_driver/Kconfig"
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32c5_cmsis_driver/Kconfig"
 source "$PKGS_DIR/packages/peripherals/hal-sdk/stm32/stm32_cmsis6_core/Kconfig"
 
