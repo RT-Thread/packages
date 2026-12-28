@@ -1,0 +1,41 @@
+{
+  "name": "paymos",
+  "description": "Zero-dependency ISO C99 Paymos crypto payment and POS SDK for RT-Thread MCUs (HMAC-SHA256 signing, constant-time webhook verification, Hosted Checkout URL validation, O(N) secret redaction, and RFC 9457 ProblemDetails).",
+  "description_zh": "面向 RT-Thread 嵌入式设备与 POS 终端的零依赖 ISO C99 Paymos 加密货币支付 SDK（HMAC-SHA256 请求签名、恒定时间 Webhook 验签、托管结账 URL 校验、O(N) 密钥脱敏与 RFC 9457 ProblemDetails）。",
+  "enable": "PKG_USING_PAYMOS",
+  "keywords": [
+    "paymos",
+    "payments",
+    "pos",
+    "crypto",
+    "stablecoin",
+    "usdt",
+    "hmac-sha256",
+    "webhook"
+  ],
+  "category": "iot",
+  "author": {
+    "name": "Paymos Labs",
+    "email": "support@paymos.io",
+    "github": "Paymos-labs"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Paymos-labs/rtthread-paymos",
+  "icon": "unknown",
+  "homepage": "https://paymos.io",
+  "doc": "https://paymos.io/docs/overview",
+  "site": [
+    {
+      "version": "v1.0.0",
+      "URL": "https://github.com/Paymos-labs/rtthread-paymos.git",
+      "filename": "Null for git package",
+      "VER_SHA": "d1d4e7feda4c959cc70221b249c9a229a4a35d26"
+    },
+    {
+      "version": "latest",
+      "URL": "https://github.com/Paymos-labs/rtthread-paymos.git",
+      "filename": "Null for git package",
+      "VER_SHA": "main"
+    }
+  ]
+}
