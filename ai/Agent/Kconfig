@@ -610,6 +610,26 @@ if PKG_USING_AGENT
                     this choice, so a depends on there would close a Kconfig
                     dependency loop.
 
+            config PKG_AGENT_WEIXIN_CHANNEL
+                bool "WeChat channel (iLink Bot, HTTPS long poll)"
+                select RT_USING_LWIP
+                select RT_USING_SAL             if RT_VER_NUM < 0x40100
+                select SAL_USING_POSIX          if RT_VER_NUM < 0x40100
+                select RT_USING_POSIX_FS        if RT_VER_NUM >= 0x40100
+                select RT_USING_POSIX_SOCKET    if RT_VER_NUM >= 0x40100
+                help
+                    Connect a personal WeChat bot through Tencent iLink Bot
+                    (ilinkai.weixin.qq.com), no intermediate gateway.
+                    Inbound: HTTPS long poll /ilink/bot/getupdates.
+                    Outbound: HTTPS POST /ilink/bot/sendmessage.
+                    Login: agent_weixin login shows the QR code in the
+                    console (needs the qrcode package) or prints the QR
+                    content URL; agent_weixin token <token> can be used
+                    instead.
+                    Exclusive mailbox consumer: one message is answered at a
+                    time, later input waits in the mailbox. Token and host
+                    live in SD card files, never in this Kconfig.
+
         endchoice
 
         if PKG_AGENT_A2A_CHANNEL
@@ -680,6 +700,65 @@ if PKG_USING_AGENT
                 config PKG_AGENT_A2A_DESCRIPTION
                     string "Agent description"
                     default "Embedded agent running on RT-Thread"
+            endmenu
+        endif
+
+        if PKG_AGENT_WEIXIN_CHANNEL
+            menu "WeChat Channel - iLink Bot (HTTPS long poll)"
+                config PKG_AGENT_WEIXIN_HOST
+                    string "iLink Bot API host"
+                    default "ilinkai.weixin.qq.com"
+                config PKG_AGENT_WEIXIN_PORT
+                    int "iLink Bot API port"
+                    default 443
+                    range 1 65535
+                config PKG_AGENT_WEIXIN_TOKEN_FILE
+                    string "Bot token file"
+                    default "/agent_weixin_token"
+                    help
+                        Written by agent_weixin login (or agent_weixin token),
+                        read at channel start, cleared when the server reports
+                        the session expired (ret=-14). Keep it on the SD card
+                        and out of git.
+                config PKG_AGENT_WEIXIN_HOST_FILE
+                    string "Bot host file (written after QR login)"
+                    default "/agent_weixin_host"
+                    help
+                        QR login can return a host different from the Kconfig
+                        default; it is stored here and takes precedence on
+                        later boots. The file contains no credentials.
+                config PKG_AGENT_WEIXIN_TASK_TIMEOUT_MS
+                    int "Answer deadline (ms)"
+                    default 60000
+                    range 5000 180000
+                    help
+                        How long one WeChat message waits for the agent answer
+                        before the poll task gives up and drops the reply.
+                config PKG_AGENT_WEIXIN_HTTP_TIMEOUT_MS
+                    int "Short request timeout (ms)"
+                    default 15000
+                    range 5000 60000
+                    help
+                        Timeout for sendmessage and QR requests. The long-poll
+                        getupdates request uses a fixed 40 s wait instead.
+                config PKG_AGENT_WEIXIN_STACK_SIZE
+                    int "Poll thread stack size"
+                    default 10240
+                    range 4096 32768
+                    help
+                        mbedTLS handshakes run on this thread; raise the stack
+                        if you see overflows during TLS setup.
+                config PKG_AGENT_WEIXIN_QRCODE
+                    bool "Draw login QR code in the console (qrcode package)"
+                    depends on PKG_USING_QRCODE
+                    default y
+                    help
+                        Render the login QR code as character blocks on the
+                        serial console, so a phone camera can scan it
+                        directly. Needs RT-Thread online packages ->
+                        multimedia packages -> qrcode (PKG_USING_QRCODE).
+                        Without that package only the QR content URL is
+                        printed.
             endmenu
         endif
 
@@ -1344,6 +1423,155 @@ if PKG_USING_AGENT
                         Raise it when tools/list does not fit. The tool table of
                         Windows-MCP plus the file tools is about 27 KB, so the
                         default only fits a small server.
+
+            endif
+
+        endmenu
+
+        menu "Agent Tool: Sensor Packages"
+
+            # 传感器软件包工具：整组一个开关，启用后每个软件包一个子开关。
+            # 打开子开关即 select 对应的 PKG_USING_XXX，保存配置后跑 pkgs --update
+            # 会下载该软件包；工具直接调用软件包的初始化与读数接口，不经过传感器
+            # 框架。bmp280 与 bh1750 的源码里带传感器框架胶水层且无条件编译，所以
+            # 这两个子开关还会打开 RT_USING_SENSOR。
+            # bh1750 的 SConscript 只认 latest 版本，版本选择请保留 latest。
+
+            choice PKG_AGENT_TOOL_SENSOR_MODE_SEL
+                prompt "Sensor package tools"
+                default PKG_AGENT_TOOL_SENSOR_DISABLE
+                help
+                    Compile the direct driver tools for the supported sensor
+                    packages. Disabled by default; the per-package switches below
+                    only show up after this is enabled.
+
+                config PKG_AGENT_TOOL_SENSOR_DISABLE
+                    bool "Disable sensor package tools"
+
+                config PKG_AGENT_TOOL_SENSOR_ENABLE
+                    bool "Enable sensor package tools"
+            endchoice
+
+            if PKG_AGENT_TOOL_SENSOR_ENABLE
+
+                config PKG_AGENT_SENSOR_AHT10
+                    bool "AHT10 temperature and humidity (aht10_read)"
+                    select RT_USING_I2C
+                    select PKG_USING_AHT10
+                    help
+                        Read temperature and humidity from an AHT10 over I2C. The tool
+                        calls aht10_init() and aht10_read_temperature/humidity() from the
+                        aht10 package directly.
+
+                if PKG_AGENT_SENSOR_AHT10
+                    config PKG_AGENT_SENSOR_AHT10_I2C_BUS
+                        string "AHT10 I2C bus name"
+                        default "i2c1"
+                        help
+                            Device name passed to aht10_init(), for example i2c1.
+                endif
+
+                config PKG_AGENT_SENSOR_SHT3X
+                    bool "SHT3x temperature and humidity (sht3x_read)"
+                    select RT_USING_I2C
+                    select PKG_USING_SHT3X
+                    help
+                        Read temperature and humidity from an SHT3x over I2C. The tool
+                        calls sht3x_init(), sht3x_read_singleshot() and sht3x_deinit()
+                        from the sht3x package directly.
+
+                if PKG_AGENT_SENSOR_SHT3X
+                    config PKG_AGENT_SENSOR_SHT3X_I2C_BUS
+                        string "SHT3x I2C bus name"
+                        default "i2c1"
+                        help
+                            Device name passed to sht3x_init(), for example i2c1.
+
+                    config PKG_AGENT_SENSOR_SHT3X_I2C_ADDR
+                        hex "SHT3x I2C address"
+                        default 0x44
+                        help
+                            0x44 when ADDR is tied low, 0x45 when tied high.
+                endif
+
+                config PKG_AGENT_SENSOR_BMP280
+                    bool "BMP280 pressure and temperature (bmp280_read)"
+                    select RT_USING_I2C
+                    select RT_USING_SENSOR
+                    select PKG_USING_BMP280
+                    help
+                        Read pressure and temperature from a BMP280 over I2C. The tool
+                        drives the Bosch bmp280 library that ships with the bmp280
+                        package: bmp280_init(), bmp280_get_uncomp_data() and the
+                        compensation functions in lib/.
+
+                if PKG_AGENT_SENSOR_BMP280
+                    config PKG_AGENT_SENSOR_BMP280_I2C_BUS
+                        string "BMP280 I2C bus name"
+                        default "i2c2"
+                        help
+                            I2C bus the BMP280 sits on.
+
+                    config PKG_AGENT_SENSOR_BMP280_I2C_ADDR
+                        hex "BMP280 I2C address"
+                        default 0x76
+                        help
+                            0x76 when SDO is tied to GND, 0x77 when tied to VDD.
+                endif
+
+                config PKG_AGENT_SENSOR_BH1750
+                    bool "BH1750 ambient light (bh1750_read)"
+                    select RT_USING_I2C
+                    select RT_USING_SENSOR
+                    select PKG_USING_BH1750
+                    help
+                        Read ambient light from a BH1750 over I2C. The tool calls
+                        bh1750_init() and bh1750_read_light() from the bh1750 package.
+                        The package SConscript is gated on its latest version, so keep
+                        the package version at latest.
+
+                if PKG_AGENT_SENSOR_BH1750
+                    config PKG_AGENT_SENSOR_BH1750_I2C_BUS
+                        string "BH1750 I2C bus name"
+                        default "i2c1"
+                        help
+                            Device name passed to bh1750_init(), for example i2c1.
+                endif
+
+                config PKG_AGENT_SENSOR_AP3216C
+                    bool "AP3216C light and proximity (ap3216c_read)"
+                    select RT_USING_I2C
+                    select PKG_USING_AP3216C
+                    help
+                        Read ambient light and proximity from an AP3216C over I2C. The
+                        tool calls ap3216c_init(), ap3216c_read_ambient_light() and
+                        ap3216c_read_ps_data() from the ap3216c package.
+
+                if PKG_AGENT_SENSOR_AP3216C
+                    config PKG_AGENT_SENSOR_AP3216C_I2C_BUS
+                        string "AP3216C I2C bus name"
+                        default "i2c1"
+                        help
+                            Device name passed to ap3216c_init(), for example i2c1.
+                endif
+
+                config PKG_AGENT_SENSOR_ICM20608
+                    bool "ICM20608 accelerometer and gyroscope (icm20608_read)"
+                    select RT_USING_I2C
+                    select PKG_USING_ICM20608
+                    help
+                        Read the 3-axis accelerometer and gyroscope from an ICM20608
+                        over I2C. The tool calls icm20608_init(), icm20608_get_accel(),
+                        icm20608_get_gyro() and icm20608_get_param() from the package
+                        and converts the counts with the configured range.
+
+                if PKG_AGENT_SENSOR_ICM20608
+                    config PKG_AGENT_SENSOR_ICM20608_I2C_BUS
+                        string "ICM20608 I2C bus name"
+                        default "i2c1"
+                        help
+                            Device name passed to icm20608_init(), for example i2c1.
+                endif
 
             endif
 
