@@ -1,0 +1,36 @@
+{
+    "name": "sefr",
+    "description": "SEFR: a linear classifier that learns on the device in one pass over sensor readings, with an optional LDA second pass. C99, no dynamic memory.",
+    "description_zh": "SEFR：可在设备端单遍训练的线性分类器，可选 LDA 二次优化。纯 C99 实现，无动态内存分配。",
+    "enable": "PKG_USING_SEFR",
+    "keywords": [
+        "sefr",
+        "classifier",
+        "machine learning",
+        "tinyml",
+        "on-device learning"
+    ],
+    "category": "ai",
+    "author": {
+        "name": "Hamidreza Keshavarz",
+        "email": "32555614+hamidkm9@users.noreply.github.com",
+        "github": "hamidkm9"
+    },
+    "license": "MIT",
+    "repository": "https://github.com/hamidkm9/sefr-c",
+    "homepage": "https://github.com/hamidkm9/sefr-c#readme",
+    "site": [
+        {
+            "version": "v1.0.0",
+            "URL": "https://github.com/hamidkm9/sefr-c/archive/refs/tags/1.0.0.zip",
+            "filename": "sefr-c-1.0.0.zip",
+            "VER_SHA": "NULL"
+        },
+        {
+            "version": "latest",
+            "URL": "https://github.com/hamidkm9/sefr-c.git",
+            "filename": "",
+            "VER_SHA": "main"
+        }
+    ]
+}
