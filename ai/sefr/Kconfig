@@ -1,0 +1,52 @@
+# Kconfig file for package sefr
+menuconfig PKG_USING_SEFR
+    bool "SEFR: a classifier that learns on the device in one pass"
+    default n
+
+if PKG_USING_SEFR
+
+    config PKG_SEFR_PATH
+        string
+        default "/packages/ai/sefr"
+
+    config SEFR_USING_EXAMPLE
+        bool "Enable the msh example (sefr demo, learn, train, predict)"
+        depends on RT_USING_FINSH
+        default n
+
+    if SEFR_USING_EXAMPLE
+
+        config SEFR_EXAMPLE_FEATURES
+            int "Number of features in the msh example"
+            range 1 16
+            default 3
+            help
+                "sefr learn" takes the class and one value per feature, so this
+                must be at most FINSH_ARG_MAX - 3 (7 with the default of 10).
+
+        config SEFR_EXAMPLE_CLASSES
+            int "Number of classes in the msh example"
+            range 2 8
+            default 3
+
+    endif
+
+    choice
+        prompt "Version"
+        default PKG_USING_SEFR_LATEST_VERSION
+        help
+            Select the package version
+
+        config PKG_USING_SEFR_V100
+            bool "v1.0.0"
+
+        config PKG_USING_SEFR_LATEST_VERSION
+            bool "latest"
+    endchoice
+
+    config PKG_SEFR_VER
+       string
+       default "v1.0.0"    if PKG_USING_SEFR_V100
+       default "latest"    if PKG_USING_SEFR_LATEST_VERSION
+
+endif
